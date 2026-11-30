@@ -63,6 +63,13 @@ section h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 1.5rem; }
 .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.75rem; display: grid; gap: 1rem; align-content: start; min-width: 0; }
 .card h3 { font-size: 1.6rem; }
+.card .shot { display: block; width: calc(100% + 3.5rem); max-width: none; margin: -1.75rem -1.75rem 0; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 40%; border-radius: 13px 13px 0 0; background: var(--line); }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+.gallery figure { margin: 0; display: grid; gap: .45rem; min-width: 0; }
+.gallery img, .gallery video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--line); }
+.gallery figcaption { font-size: .9rem; color: var(--muted); }
+.gallery-intro { color: var(--muted); max-width: 60ch; margin: -.75rem 0 1.5rem; }
 .card p { color: var(--muted); }
 .heat { display: flex; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 500; }
 .heat .dots { display: flex; gap: 4px; }
@@ -107,6 +114,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <h2>What's in the jar</h2>
       <div class="products">
         <article class="card">
+          <img class="shot" src="photos/chilli-atchar.webp" width="720" height="962" loading="lazy" alt="A jar of The One Chilli Atchar, packed with red and green chilli in oil">
           <h3>Chilli Atchar</h3>
           <p>Whole chillies, garlic and spices, slow-cured in oil. Great with curry, on a cheese sarmie, or straight from the jar if you're brave.</p>
           <div class="heat" aria-label="Heat level 4 out of 5">
@@ -120,6 +128,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </article>
 
         <article class="card">
+          <img class="shot" src="photos/chilli-mayo.webp" width="720" height="962" loading="lazy" alt="A jar of The One Chilli Mayo with flecks of chilli">
           <h3>Chilli Mayo</h3>
           <p>Creamy mayo blended with fresh red chilli and a squeeze of lemon. Made for slap chips, boerie rolls, burgers and braai.</p>
           <div class="heat" aria-label="Heat level 2 out of 5">
@@ -131,6 +140,22 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </ul>
           <p class="note">Keep refrigerated. Best within 4 weeks of opening.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Fresh from the kitchen</h2>
+      <p class="gallery-intro">Every jar filled and labelled by hand. Ask on WhatsApp about what else is on the shelf this week.</p>
+      <div class="gallery">
+        <figure><img src="photos/chilli-atchar.webp" width="720" height="962" loading="lazy" alt="Chilli Atchar jar"><figcaption>Chilli Atchar</figcaption></figure>
+        <figure><img src="photos/chilli-mayo.webp" width="720" height="962" loading="lazy" alt="Chilli Mayo jar"><figcaption>Chilli Mayo</figcaption></figure>
+        <figure><img src="photos/mango-atchar.webp" width="720" height="962" loading="lazy" alt="Mango Atchar jar"><figcaption>Mango Atchar</figcaption></figure>
+        <figure><img src="photos/brinjal-relish.webp" width="720" height="962" loading="lazy" alt="Brinjal Relish jar"><figcaption>Brinjal Relish</figcaption></figure>
+        <figure><img src="photos/kumquat-relish.webp" width="720" height="962" loading="lazy" alt="Kumquat Relish jar"><figcaption>Kumquat Relish</figcaption></figure>
+        <figure><video src="photos/atchar-video.mp4" poster="photos/atchar-video-poster.webp" controls playsinline preload="none" width="368" height="656" aria-label="Video of Chilli Atchar and Mango Atchar jars"></video><figcaption>Atchar, up close</figcaption></figure>
+        <figure><video src="photos/relish-video.mp4" poster="photos/relish-video-poster.webp" controls playsinline preload="none" width="368" height="656" aria-label="Video of Kumquat Relish and Brinjal Relish jars"></video><figcaption>Relishes, up close</figcaption></figure>
       </div>
     </div>
   </section>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma's Kitchen Achaar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Homemade mango achaar and chilli mayo, made in small batches in Cape Town.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* Layout: single column, a turmeric hero band, two product cards side by side, then order info. */
+:root {
+  --bg: #fffdf7;
+  --surface: #ffffff;
+  --fg: #2b2116;
+  --muted: #6b5d4b;
+  --line: #eadfc9;
+  --turmeric: #e8a317;
+  --turmeric-soft: #fdf0cf;
+  --chilli: #b8291f;
+  --leaf: #3f6b2a;
+  --display: "Young Serif", Georgia, serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c1712; --surface: #251f18; --fg: #f4ecdf; --muted: #bfae96; --line: #3d3328;
+    --turmeric: #f2b73a; --turmeric-soft: #3a2e14; --chilli: #f0675a; --leaf: #8fc070;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1c1712; --surface: #251f18; --fg: #f4ecdf; --muted: #bfae96; --line: #3d3328;
+  --turmeric: #f2b73a; --turmeric-soft: #3a2e14; --chilli: #f0675a; --leaf: #8fc070;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 960px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--chilli); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 3px; }
+
+.hero { background: var(--turmeric-soft); border-bottom: 1px solid var(--line);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem); padding-bottom: 3.5rem; }
+.hero .wrap { display: grid; gap: 1.25rem; }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--chilli); }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); max-width: 16ch; }
+.hero p.lede { font-size: 1.15rem; color: var(--muted); max-width: 52ch; }
+.btn { display: inline-block; align-self: start; justify-self: start; background: var(--chilli); color: #fff; text-decoration: none; font-weight: 700;
+  padding: .8rem 1.4rem; border-radius: 999px; }
+:root[data-theme="dark"] .btn { color: #1c1712; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #1c1712; } }
+
+section { padding-block: 3.5rem; }
+section h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 1.5rem; }
+
+.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.75rem; display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.6rem; }
+.card p { color: var(--muted); }
+.heat { display: flex; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 500; }
+.heat .dots { display: flex; gap: 4px; }
+.heat .dots span { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--chilli); }
+.heat .dots span.on { background: var(--chilli); }
+.prices { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.prices li { display: flex; justify-content: space-between; padding: .6rem 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.prices strong { font-weight: 700; }
+.note { font-size: .88rem; color: var(--leaf); font-weight: 500; }
+
+.about { display: grid; gap: 1rem; max-width: 62ch; }
+.about p { color: var(--muted); }
+
+.order { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.steps { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; gap: .35rem; }
+.steps li::before { content: counter(s); font-family: var(--display); font-size: 1.6rem; color: var(--turmeric); }
+.steps strong { font-size: 1.05rem; }
+.steps span { color: var(--muted); }
+.contact { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: center; font-size: 1.1rem; }
+.contact .num { font-weight: 700; user-select: all; }
+
+footer { padding-block: 2rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Homemade in Cape Town</p>
+    <h1>Ma's mango achaar &amp; chilli mayo</h1>
+    <p class="lede">Small batches, made by hand in my mom's kitchen with the same recipes our family has eaten for years. No shortcuts, no preservatives you can't pronounce.</p>
+    <a class="btn" href="#order">How to order</a>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>What's in the jar</h2>
+      <div class="products">
+        <article class="card">
+          <h3>Mango Achaar</h3>
+          <p>Green mango, chilli, garlic, fenugreek and mustard seed, slow-cured in oil. Great with curry, on a cheese sarmie, or straight from the jar.</p>
+          <div class="heat" aria-label="Heat level 3 out of 5">
+            <span>Heat</span>
+            <span class="dots"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span>
+          </div>
+          <ul class="prices">
+            <li><span>250 ml jar</span><strong>R65</strong></li>
+            <li><span>500 ml jar</span><strong>R120</strong></li>
+          </ul>
+          <p class="note">Keeps for months in a cool cupboard. Always use a dry spoon.</p>
+        </article>
+
+        <article class="card">
+          <h3>Chilli Mayo</h3>
+          <p>Creamy mayo blended with fresh red chilli and a squeeze of lemon. Made for slap chips, boerie rolls, burgers and braai.</p>
+          <div class="heat" aria-label="Heat level 2 out of 5">
+            <span>Heat</span>
+            <span class="dots"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span>
+          </div>
+          <ul class="prices">
+            <li><span>250 ml jar</span><strong>R55</strong></li>
+            <li><span>500 ml jar</span><strong>R100</strong></li>
+          </ul>
+          <p class="note">Keep refrigerated. Best within 4 weeks of opening.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap about">
+      <h2>Made by Ma</h2>
+      <p>My mom has been making achaar for family and friends for as long as I can remember. Every braai, every birthday, every family lunch, there was a jar on the table and someone asking for the recipe.</p>
+      <p>Now she makes it to order, a few batches a week, so it's always fresh. Each jar is filled, sealed and labelled by hand.</p>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wrap">
+      <h2>How to order</h2>
+      <ol class="steps">
+        <li><strong>Send a WhatsApp</strong><span>Tell us what you'd like and how many jars.</span></li>
+        <li><strong>Pay by EFT or cash</strong><span>We'll send banking details with your order confirmation.</span></li>
+        <li><strong>Collect or delivery</strong><span>Collect from us, or local delivery on Saturdays for a small fee.</span></li>
+      </ol>
+      <div class="contact">
+        <span>WhatsApp: <span class="num">0XX XXX XXXX</span></span>
+        <a href="https://wa.me/27XXXXXXXXX" target="_blank" rel="noopener">Open WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ma's Kitchen &middot; Cape Town</span>
+    <span>Made in a home kitchen. Contains mustard seed and egg.</span>
+  </div>
+</footer>
+</body>
+</html>
